@@ -1,0 +1,91 @@
+﻿<Window x:Class="RevitRuleChecker.Views.RuleEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактор правил проверки" Height="650" Width="800"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Toolbar -->
+        <ToolBar Grid.Row="0" Margin="0,0,0,10">
+            <Button Command="{Binding NewRuleCommand}">Новое правило</Button>
+            <Button Command="{Binding SaveRuleCommand}">Сохранить</Button>
+            <Button Command="{Binding LoadRulesCommand}">Загрузить</Button>
+            <Separator/>
+            <Button Command="{Binding RunCheckCommand}" Background="LightGreen">Выполнить проверку</Button>
+            <Button Command="{Binding ViewResultsCommand}">Просмотр результатов</Button>
+        </ToolBar>
+
+        <!-- Правила -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Список правил -->
+            <ListBox Grid.Column="0" ItemsSource="{Binding Rules}"
+                     SelectedItem="{Binding SelectedRule}"
+                     DisplayMemberPath="Name" Margin="0,0,10,0"/>
+
+            <!-- Редактор правила -->
+            <ScrollViewer Grid.Column="1">
+                <StackPanel Margin="10">
+                    <TextBlock Text="Имя правила:" FontWeight="Bold"/>
+                    <TextBox Text="{Binding SelectedRule.Name, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <TextBlock Text="Описание:" Margin="0,10,0,0" FontWeight="Bold"/>
+                    <TextBox Text="{Binding SelectedRule.Description}" Height="60" TextWrapping="Wrap"/>
+
+                    <TextBlock Text="Категории элементов:" Margin="0,10,0,0" FontWeight="Bold"/>
+                    <ListBox ItemsSource="{Binding SelectedRule.TargetCategories}" 
+                             SelectionMode="Multiple"
+                             Height="100">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox Content="{Binding}" IsChecked="{Binding IsSelected}"/>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <TextBlock Text="Условия:" Margin="0,10,0,0" FontWeight="Bold"/>
+                    <DataGrid ItemsSource="{Binding SelectedRule.Conditions}" 
+                              AutoGenerateColumns="False" 
+                              CanUserAddRows="True"
+                              CanUserDeleteRows="True"
+                              Margin="0,5">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Параметр" Binding="{Binding ParameterName}" Width="120"/>
+                            <DataGridComboBoxColumn Header="Оператор" 
+                                                    ItemsSource="{Binding Operators}"
+                                                    SelectedItemBinding="{Binding Operator}" 
+                                                    Width="100"/>
+                            <DataGridTextColumn Header="Значение" Binding="{Binding ExpectedValue}" Width="120"/>
+                            <DataGridCheckBoxColumn Header="Регистр" Binding="{Binding IsCaseSensitive}" Width="60"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <TextBlock Text="Сообщение об ошибке:" Margin="0,10,0,0" FontWeight="Bold"/>
+                    <TextBox Text="{Binding SelectedRule.ErrorMessage}" Height="60" TextWrapping="Wrap"/>
+
+                    <TextBlock Text="Уровень серьёзности:" Margin="0,10,0,0" FontWeight="Bold"/>
+                    <ComboBox ItemsSource="{Binding SeverityLevels}" 
+                              SelectedItem="{Binding SelectedRule.Severity}" 
+                              Margin="0,5"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- Status -->
+        <StatusBar Grid.Row="2" Margin="0,10,0,0">
+            <StatusBarItem>
+                <TextBlock Text="{Binding StatusMessage}" />
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>

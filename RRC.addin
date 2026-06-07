@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+	<AddIn Type="Command">
+		<Assembly>C:\ProgramData\Autodesk\Revit\Addins\2024\RevitRuleChecker.dll</Assembly>
+		<ClientId>aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee</ClientId>
+		<FullClassName>RevitRuleChecker.Command</FullClassName>
+		<Text>Revit Rule Checker</Text>
+		<ToolTip>Создание и выполнение проверок элементов</ToolTip>
+		<VisibilityMode>AlwaysVisible</VisibilityMode>
+	</AddIn>
+</RevitAddIns>

@@ -1,0 +1,46 @@
+﻿//{
+//    "Name": "Проверка высоты стен",
+//    "Description": "Стены должны иметь высоту не менее 3 метров",
+//    "TargetCategories": [ "OST_Walls" ],
+//    "Conditions": [
+//        {
+//            "ParameterName": "Высота",
+//            "Operator": "GreaterOrEqual",
+//            "ExpectedValue": "3.0",
+//            "IsCaseSensitive": false
+//        }
+//    ],
+//    "ErrorMessage": "Высота стены менее 3 метров",
+//    "Severity": "Error"
+//}
+
+[
+    {
+        "Name": "Проверка высоты стен",
+        "Description": "Стены должны иметь высоту не менее 3 метров",
+        "TargetCategories": [ "OST_Walls" ],
+        "Conditions": [
+            {
+                "ParameterName": "Высота",
+                "Operator": "GreaterOrEqual",
+                "ExpectedValue": "3.0"
+            }
+        ],
+        "ErrorMessage": "Высота стены менее 3 метров",
+        "Severity": "Error"
+    },
+    {
+        "Name": "Проверка марок дверей",
+        "Description": "Марки дверей не должны быть пустыми",
+        "TargetCategories": [ "OST_Doors" ],
+        "Conditions": [
+            {
+                "ParameterName": "Марка",
+                "Operator": "IsNotEmpty",
+                "ExpectedValue": ""
+            }
+        ],
+        "ErrorMessage": "Марка двери не заполнена",
+        "Severity": "Warning"
+    }
+]
